@@ -1,0 +1,11 @@
+/                       /ua/               301
+/ua                     /ua/               301
+/en                     /en/               301
+/ua/team                /ua/gallery        301
+/en/team                /en/gallery        301
+/ua/about-us            /ua/#about         301
+/en/about-us            /en/#about         301
+/ua/faq                 /ua/pricing#faq    301
+/en/faq                 /en/pricing#faq    301
+/ua/partnership         /ua/contacts       302
+/en/partnership         /en/contacts       302
