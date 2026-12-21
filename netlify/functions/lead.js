@@ -15,9 +15,16 @@ exports.handler = async (event) => {
     `${d.method === 'tg' ? 'Telegram' : 'Телефон'}: ${clip(d.contact)}`,
     `Сторінка: ${clip(d.page)}`,
   ].filter(Boolean).join('\n');
+  if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) {
+    console.log('missing env', !!process.env.TELEGRAM_BOT_TOKEN, !!process.env.TELEGRAM_CHAT_ID);
+    return { statusCode: 500, body: 'missing env' };
+  }
   const r = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: process.env.TELEGRAM_CHAT_ID, text }),
   });
-  return { statusCode: r.ok ? 200 : 502, body: r.ok ? 'ok' : 'telegram error' };
+  if (r.ok) return { statusCode: 200, body: 'ok' };
+  const err = await r.text();
+  console.log('telegram error', r.status, err);
+  return { statusCode: 502, body: 'telegram error ' + r.status + ' ' + err.slice(0, 200) };
 };
