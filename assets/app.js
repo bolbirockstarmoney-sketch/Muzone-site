@@ -92,3 +92,17 @@
     window.addEventListener('load',function(){setTimeout(function(){toForm(false);},60);setTimeout(function(){toForm(true);},600);});
   }
 })();
+
+/* instagram: click a card -> load the embed */
+document.addEventListener('click',function(e){
+  var c=e.target.closest&&e.target.closest('button.igc[data-ig]'); if(!c) return;
+  var path=c.getAttribute('data-ig'), title=c.querySelector('.igt').textContent;
+  var w=document.createElement('div'); w.className='igc on';
+  var f=document.createElement('iframe');
+  f.src='https://www.instagram.com/'+path+'/embed/';
+  f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
+  f.setAttribute('allowfullscreen',''); f.setAttribute('scrolling','no'); f.title=title;
+  var a=document.createElement('a'); a.className='igl'; a.href='https://www.instagram.com/'+path+'/'; a.target='_blank'; a.rel='noopener';
+  a.textContent=(document.documentElement.lang==='en'?'Open in Instagram':'Відкрити в Instagram')+' ↗';
+  w.appendChild(f); w.appendChild(a); c.parentNode.replaceChild(w,c);
+});
