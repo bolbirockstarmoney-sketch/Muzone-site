@@ -37,8 +37,8 @@
       data.page=location.pathname;
       var btn=f.querySelector('button[type=submit]');btn.disabled=true;
       fetch('/.netlify/functions/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-        .then(function(r){if(!r.ok)throw 0;f.querySelector('.ok').style.display='block';f.reset()})
-        .catch(function(){f.querySelector('.err').style.display='block'})
+        .then(function(r){if(r.ok){f.querySelector('.ok').style.display='block';f.reset();return}return r.text().then(function(t){throw t})})
+        .catch(function(t){var e=f.querySelector('.err');e.style.display='block';var d=e.querySelector('.dbg');if(!d){d=document.createElement('small');d.className='dbg';d.style.cssText='display:block;margin-top:8px;opacity:.6;font-weight:400;word-break:break-all';e.appendChild(d)}d.textContent=typeof t==='string'?t.slice(0,160):''})
         .finally(function(){btn.disabled=false});
     });
   });
@@ -70,4 +70,25 @@
   document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('[data-snd]');if(t&&t!==window.__lastSnd){window.__lastSnd=t;play(t.dataset.snd)}});
   document.addEventListener('mouseout',function(e){var t=e.target.closest&&e.target.closest('[data-snd]');if(t&&!t.contains(e.relatedTarget))window.__lastSnd=null});
   window.mzPlay=play;
+})();
+
+/* mobile: #signup → scroll straight to the form, not the contact cards */
+(function(){
+  function toForm(smooth){
+    var s=document.getElementById('signup'); if(!s) return false;
+    var f=s.querySelector('form'); if(!f || window.innerWidth>900) return false;
+    var h=document.querySelector('header'); var off=(h?h.offsetHeight:0)+16;
+    window.scrollTo({top:f.getBoundingClientRect().top+window.pageYOffset-off,behavior:smooth?'smooth':'auto'});
+    return true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+    var u; try{u=new URL(a.getAttribute('href'),location.href);}catch(_){return;}
+    if(u.hash==='#signup'&&u.pathname===location.pathname&&u.search===location.search){
+      if(toForm(true)){e.preventDefault(); history.replaceState(null,'','#signup');}
+    }
+  });
+  if(location.hash==='#signup'){
+    window.addEventListener('load',function(){setTimeout(function(){toForm(false);},60);setTimeout(function(){toForm(true);},600);});
+  }
 })();
