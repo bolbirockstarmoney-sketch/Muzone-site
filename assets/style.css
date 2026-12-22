@@ -382,3 +382,22 @@ button.igc:after{content:"";position:absolute;inset:0;background:linear-gradient
 .igc.on iframe{display:block;width:100%;flex:1;min-height:0;border:0;background:#fff}
 .igl{display:block;padding:10px;text-align:center;font-weight:700;font-size:14px;color:var(--purple);text-decoration:none;border-top:1px solid #eee}
 @media (max-width:760px){.igc{flex-basis:72%}.igc.on{flex-basis:88%;height:600px}}
+/* narrow phones: keep logo proportions, fit header */
+header.site .logo{flex:none}
+header.site .logo img{object-fit:contain}
+.burger{flex:none}
+@media (max-width:430px){
+  header.site .wrap{gap:8px}
+  header.site .logo img{height:36px}
+  .lang a{padding:7px 9px;font-size:13px}
+  .burger{padding:10px 14px;font-size:14px}
+}
+@media (max-width:370px){
+  header.site .logo img{height:32px}
+  .burger{font-size:0;padding:12px 13px;gap:0}
+  .burger i{margin:0}
+}
+@media (max-width:760px){.price-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pc{min-width:0;overflow-wrap:anywhere}}
+@media (max-width:400px){.pc{padding:16px 12px}.pc .big{font-size:24px}.pc h3{font-size:18px}}
+.igp{width:84px;height:84px;margin:-42px 0 0 -42px;box-shadow:0 0 0 7px rgba(160,32,240,.55)}
+.igp:before{left:34px;top:28px;border-left-width:22px;border-top-width:14px;border-bottom-width:14px}
